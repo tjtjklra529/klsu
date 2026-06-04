@@ -17,12 +17,18 @@ class WindowError(KLSUError):
     """Window-related error"""
     pass
 
+_GAMES = {
+    'snake': 'src.games.snake',
+}
+
 class Interpreter:
-    def __init__(self, output_callback: Callable = None, input_callback: Callable = None):
+    def __init__(self, output_callback: Callable = None, input_callback: Callable = None,
+                 parent_window=None):
         self.variables: Dict[str, Any] = {}
         self.functions: Dict[str, ASTNode] = {}
         self.output_callback = output_callback or print
         self.input_callback = input_callback or input
+        self.parent_window = parent_window
         self.active_window = None
         self.window_counter = 0
         self.window_lock = True  # openWindow is locked until definition is made
@@ -181,6 +187,20 @@ class Interpreter:
                 return self.variables[var_name]
             raise NameError(f"Variable '{var_name}' not defined")
         
+        elif ast.type == ASTNodeType.GAME:
+            game_name = str(ast.value).lower().strip()
+            module_path = _GAMES.get(game_name)
+            if module_path is None:
+                available = ', '.join(_GAMES.keys())
+                raise KLSUError(f"Unknown game '{game_name}'. Available games: {available}")
+            try:
+                import importlib
+                mod = importlib.import_module(module_path)
+                self.output_callback(f"Launching {game_name}...")
+                mod.launch(parent=self.parent_window)
+            except Exception as e:
+                raise KLSUError(f"Failed to launch game '{game_name}': {e}")
+
         elif ast.type == ASTNodeType.BINARY_OP:
             if len(ast.children) >= 2:
                 left = self.execute(ast.children[0])
