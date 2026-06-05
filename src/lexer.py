@@ -30,6 +30,7 @@ class TokenType(Enum):
     THREE_D_ELEMENT = auto()
     TRUE = auto()
     FALSE = auto()
+    GAME = auto()
     
     # Operators
     EQUAL = auto()
@@ -289,6 +290,7 @@ class Lexer:
             '3dElement': TokenType.THREE_D_ELEMENT,
             'true': TokenType.TRUE,
             'false': TokenType.FALSE,
+            'game': TokenType.GAME,
             'by': TokenType.BY,
             'and': TokenType.AND,
             'at': TokenType.AT,

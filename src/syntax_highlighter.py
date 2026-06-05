@@ -45,7 +45,7 @@ class SyntaxHighlighter:
             self.text.tag_add('comment', start_idx, end_idx)
         
         # Keywords
-        keywords = ['print', 'input', 'if', 'then', 'definition', 'of', 'is', 'run', 'expect', 'true', 'false']
+        keywords = ['print', 'input', 'if', 'then', 'definition', 'of', 'is', 'run', 'expect', 'true', 'false', 'game']
         for keyword in keywords:
             for match in re.finditer(r'\b' + keyword + r'\b', content):
                 start_idx = self._offset_to_index(match.start())

@@ -21,6 +21,7 @@ class ASTNodeType(Enum):
     TEXTBOX = auto()
     WINDOW_ELEMENT = auto()
     THREE_D_ELEMENT = auto()
+    GAME = auto()
     BINARY_OP = auto()
     LITERAL = auto()
     VARIABLE_REF = auto()
@@ -101,6 +102,9 @@ class Parser:
                 func_name = self._parse_expression()
                 return ASTNode(ASTNodeType.FUNCTION_CALL, None, [func_name] if func_name else [])
         
+        elif token.type == TokenType.GAME:
+            return self._parse_game()
+
         elif token.type == TokenType.OPENWINDOW:
             return self._parse_window_open()
         
@@ -179,6 +183,16 @@ class Parser:
         
         return None
     
+    def _parse_game(self) -> ASTNode:
+        """Parse game:name statement"""
+        self._advance()  # consume 'game'
+        if self._peek().type == TokenType.COLON:
+            self._advance()
+            name_node = self._parse_expression()
+            game_name = name_node.value if name_node else 'snake'
+            return ASTNode(ASTNodeType.GAME, str(game_name))
+        return None
+
     def _parse_window_open(self) -> ASTNode:
         """Parse openWindow statement"""
         self._advance()  # consume 'openWindow'

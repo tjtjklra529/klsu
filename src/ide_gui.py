@@ -380,7 +380,9 @@ class KLSUIDEApplication:
             result = simpledialog.askstring("Input", prompt)
             return result if result is not None else ""
         
-        self.interpreter = Interpreter(output_callback=output_callback, input_callback=input_callback)
+        self.interpreter = Interpreter(output_callback=output_callback,
+                                       input_callback=input_callback,
+                                       parent_window=self.root)
         self.interpreter.window_manager = self.window_manager
         self.interpreter.execute(ast)
     
@@ -454,7 +456,10 @@ GUI WINDOWS:
   label:Arial_and_24_and_black_and_Hello
   button:200_by_60_at_100,100
   textbox:Consolas_and_12_and_black_and_#0078d4_and_500x300_and_klsu
-  3dElement:cube_and_400_by_400_at_50,50"""
+  3dElement:cube_and_400_by_400_at_50,50
+
+GAMES:
+  game:snake    (launch the built-in Snake game)"""
         
         messagebox.showinfo("Language Guide", guide)
     

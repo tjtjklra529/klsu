@@ -1,0 +1,10 @@
+~~ Snake — KLSU Built-in Game ~~
+~~ Controls: Arrow keys or WASD  |  R to restart  |  ESC to quit ~~
+
+print:========================================
+print:Welcome_to_Snake!
+print:Eat_the_yellow_dots_to_grow.
+print:Don't_hit_the_walls_or_yourself!
+print:========================================
+
+game:snake
